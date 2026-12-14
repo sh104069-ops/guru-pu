@@ -1,1 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授業グループ編成アプリ</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Excel出力・読込用ライブラリ（SheetJS） -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-wrap">
+      <span class="app-name">授業グループ編成</span>
+      <input id="docTitle" class="doc-title" type="text" placeholder="例：令和9年度 中学部 授業グループ" aria-label="タイトル">
+      <span id="saveState" class="save-state">自動保存済み</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" data-act="print">印刷</button>
+      <button type="button" data-act="exportExcel" class="excel">Excel出力</button>
+      <button type="button" data-act="importExcel">Excel読込</button>
+      <button type="button" data-act="saveJson">保存ファイル出力</button>
+      <button type="button" data-act="loadJson">保存ファイル読込</button>
+      <button type="button" data-act="reset" class="ghost">初期化</button>
+    </div>
+  </header>
 
+  <nav id="tabs" class="tabs" aria-label="教科"></nav>
+
+  <div class="layout">
+    <aside id="roster" class="roster"></aside>
+    <main id="board" class="board"></main>
+  </div>
+
+  <div id="printArea" class="print-area"></div>
+
+  <dialog id="modal"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <input type="file" id="fileJson" accept=".json,application/json" hidden>
+  <input type="file" id="fileExcel" accept=".xlsx,.xls" hidden>
+</body>
+</html>
